@@ -25,17 +25,21 @@ $(TARGET): $(BISON_C) $(FLEX_C) $(MAIN)
 
 test: $(TARGET)
 	@fail=0; \
-	for f in tests/test_*.tab; do \
+	for f in tests/valid/*.tab; do \
+		[ -e "$$f" ] || continue; \
 		echo "=== $$f ==="; \
 		./$(TARGET) "$$f"; \
 		rc=$$?; \
 		echo "exit code: $$rc"; \
-		if [ $$rc -eq 0 ]; then \
-			echo "OK"; \
-		else \
-			echo "FAIL"; \
-			fail=1; \
-		fi; \
+		if [ $$rc -eq 0 ]; then echo "OK"; else echo "FAIL"; fail=1; fi; \
+	done; \
+	for f in tests/fail/*.tab; do \
+		[ -e "$$f" ] || continue; \
+		echo "=== $$f ==="; \
+		./$(TARGET) "$$f"; \
+		rc=$$?; \
+		echo "exit code: $$rc"; \
+		if [ $$rc -ne 0 ]; then echo "OK (expected fail)"; else echo "FAIL (expected fail)"; fail=1; fi; \
 	done; \
 	exit $$fail
 
