@@ -1,0 +1,27 @@
+fnc salut() : void
+{
+    Print("start");
+}
+
+fnc suma(x->int, y->int) : int
+{
+    int : s;
+    s := x + y;
+    return s;
+}
+
+fnc major(v->int) : bool
+{
+    return v >= 18;
+}
+
+run
+{
+    int : r;
+    bool : m;
+    salut();
+    r := suma(10, 20);
+    m := major(r);
+    Print(r);
+    Print(m);
+}

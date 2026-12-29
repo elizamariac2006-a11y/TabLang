@@ -15,6 +15,7 @@
 "float" { return T_FLOAT; }
 "string" { return T_STRING; }
 "bool" { return T_BOOL; }
+"void" { return T_VOID; }
 "run" { return T_RUN; }
 "fnc" { return T_FNC; }
 "return" { return T_RETURN; }

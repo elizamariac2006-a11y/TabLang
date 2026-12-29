@@ -23,6 +23,22 @@ $(FLEX_C): $(LEXER_L) $(BISON_H)
 $(TARGET): $(BISON_C) $(FLEX_C) $(MAIN)
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(BISON_C) $(FLEX_C) $(MAIN)
 
+test: $(TARGET)
+	@fail=0; \
+	for f in tests/test_*.tab; do \
+		echo "=== $$f ==="; \
+		./$(TARGET) "$$f"; \
+		rc=$$?; \
+		echo "exit code: $$rc"; \
+		if [ $$rc -eq 0 ]; then \
+			echo "OK"; \
+		else \
+			echo "FAIL"; \
+			fail=1; \
+		fi; \
+	done; \
+	exit $$fail
+
 clean:
 	rm -f $(TARGET) $(BISON_C) $(BISON_H) $(FLEX_C) parser.output
 

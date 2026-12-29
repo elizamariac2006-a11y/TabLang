@@ -8,13 +8,22 @@ void yyerror(const char* s);
 %}
 
 %token T_RECORD T_MAKE_TABLE
-%token T_INT T_FLOAT T_STRING T_BOOL
+%token T_INT T_FLOAT T_STRING T_BOOL T_VOID
 %token T_RUN T_FNC T_RETURN
 %token T_IF T_ELSE T_FOREACH T_IN
 %token T_PRINT T_SHOW
 %token T_INSERT T_UPDATE T_DELETE T_SELECT T_WHERE
 %token ASSIGN ARROW EQ NEQ LE GE AND OR
 %token INT_VAL FLOAT_VAL STRING_VAL BOOL_VAL ID
+
+%left OR
+%left AND
+%left EQ NEQ
+%nonassoc '<' LE '>' GE
+%left '+' '-'
+%left '*' '/' '%'
+%right '!' UMINUS
+%left '.'
 
 %start program
 
@@ -79,7 +88,26 @@ func_list
     ;
 
 func_def
-    : T_FNC ID '(' ')' '{' block_body '}'
+    : T_FNC ID '(' opt_param_list ')' ':' return_type '{' block_body '}'
+    ;
+
+opt_param_list
+    :
+    | param_list
+    ;
+
+param_list
+    : param
+    | param_list ',' param
+    ;
+
+param
+    : ID ARROW type
+    ;
+
+return_type
+    : type
+    | T_VOID
     ;
 
 run_block
@@ -97,7 +125,27 @@ stmt_list
     ;
     
 stmt
-    : ID ASSIGN expr ';'
+    : lvalue ASSIGN expr ';'
+    | ID '(' arg_list ')' ';'
+    | T_RETURN ';'
+    | T_RETURN expr ';'
+    | T_PRINT '(' expr ')' ';'
+    | T_SHOW '(' ID ')' ';'
+    ;
+
+arg_list
+    :
+    | arg_nonempty
+    ;
+
+arg_nonempty
+    : expr
+    | arg_nonempty ',' expr
+    ;
+
+lvalue
+    : ID
+    | lvalue '.' ID
     ;
 
 record_literal
@@ -118,8 +166,25 @@ expr
     | FLOAT_VAL
     | STRING_VAL
     | BOOL_VAL
-    | ID
+    | lvalue
     | record_literal
+    | ID '(' arg_list ')'
+    | '(' expr ')'
+    | '-' expr %prec UMINUS
+    | '!' expr
+    | expr '*' expr
+    | expr '/' expr
+    | expr '%' expr
+    | expr '+' expr
+    | expr '-' expr
+    | expr '<' expr
+    | expr LE expr
+    | expr '>' expr
+    | expr GE expr
+    | expr EQ expr
+    | expr NEQ expr
+    | expr AND expr
+    | expr OR expr
     ;
 
 %%

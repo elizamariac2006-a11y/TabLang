@@ -1,0 +1,18 @@
+Record : {
+    string : oras;
+} Adresa;
+
+Record : {
+    int : varsta;
+    Adresa : addr;
+} Persoana;
+
+run
+{
+    Persoana : p;
+    p := Persoana { varsta : 20, addr : Adresa { oras : "Iasi" } };
+    p.varsta := p.varsta + 1;
+    p.addr.oras := "Cluj";
+    Print(p.varsta);
+    Print(p.addr.oras);
+}
