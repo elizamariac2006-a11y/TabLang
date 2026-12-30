@@ -88,7 +88,12 @@ func_list
     ;
 
 func_def
-    : T_FNC ID '(' opt_param_list ')' ':' return_type '{' block_body '}'
+    : T_FNC ID '(' opt_param_list ')' opt_return_type '{' block_body '}'
+    ;
+
+opt_return_type
+    :
+    | ':' return_type
     ;
 
 opt_param_list
