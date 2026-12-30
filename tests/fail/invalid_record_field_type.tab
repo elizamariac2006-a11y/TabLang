@@ -1,0 +1,10 @@
+Record : {
+    int : x;
+} A;
+
+Record : {
+    A : inner;
+} B;
+
+run {
+}

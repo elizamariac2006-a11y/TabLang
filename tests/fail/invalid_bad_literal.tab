@@ -1,0 +1,9 @@
+Record : {
+    int : x;
+    int : y;
+} Point;
+
+run {
+    Point : p;
+    p := Point { x : 1 y : 2 };
+}

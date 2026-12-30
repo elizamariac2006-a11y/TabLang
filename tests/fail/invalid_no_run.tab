@@ -1,0 +1,5 @@
+Record : {
+    int : x;
+} A;
+
+int : a;

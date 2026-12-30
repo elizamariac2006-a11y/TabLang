@@ -1,0 +1,8 @@
+fnc test() {
+    int : a;
+    a := 1;
+    bool : b;
+}
+
+run {
+}

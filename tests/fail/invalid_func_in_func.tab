@@ -1,0 +1,7 @@
+fnc outer() {
+    fnc inner() {
+    }
+}
+
+run {
+}

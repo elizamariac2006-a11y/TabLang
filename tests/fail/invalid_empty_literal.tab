@@ -1,0 +1,8 @@
+Record : {
+    int : x;
+} A;
+
+run {
+    A : a;
+    a := A { };
+}
