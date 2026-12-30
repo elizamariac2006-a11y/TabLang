@@ -1,0 +1,49 @@
+Record : {
+    int : id, varsta;
+    float : medie;
+    string : nume, prenume;
+    bool : activ;
+} Student;
+
+Record : {
+    string : titlu;
+    int : credite;
+    bool : obligatoriu;
+} Curs;
+
+int : contor, total;
+float : prag;
+string : mesaj;
+bool : ok;
+Student : sef_grupa;
+make_table (Student) studenti;
+make_table (Curs) cursuri;
+
+fnc init() {
+    int : local_x;
+    bool : gata;
+    local_x := 0;
+    gata := true;
+}
+
+fnc goala() {
+}
+
+run {
+    int : a, b;
+    float : nota;
+    string : text;
+    bool : flag;
+    Student : s1;
+    Curs : c1;
+    make_table (Student) filtrati;
+
+    a := 42;
+    b := a;
+    nota := 9.75;
+    text := "Salut \"LFAC\"";
+    flag := false;
+    s1 := Student { id : 1, nume : "Ana", prenume : "Pop", varsta : 20, medie : 9.50, activ : true };
+    c1 := Curs { titlu : "LFAC", credite : 6, obligatoriu : true };
+    sef_grupa := s1;
+}

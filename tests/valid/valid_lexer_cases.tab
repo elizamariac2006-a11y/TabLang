@@ -1,0 +1,18 @@
+Record : {
+    int : _x1;
+    string : record;
+    bool : print;
+} Item_1;
+
+run {
+    float : f;
+    string : gol;
+    bool : b1, b2;
+    Item_1 : it;
+
+    f := 0.0;
+    gol := "";
+    b1 := true;
+    b2 := false;
+    it := Item_1 { _x1 : 0, record : "ok", print : true };
+}
