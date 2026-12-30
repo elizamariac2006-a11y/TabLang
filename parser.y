@@ -115,13 +115,18 @@ run_block
     ;
 
 block_body
-    : decl block_body
-    | stmt_list
+    : decl_list
+    | decl_list stmt_list
     ;
 
+decl_list
+    : 
+    | decl_list decl
+    ;
+    
 stmt_list
-    :
-    | stmt stmt_list
+    : stmt
+    | stmt_list stmt
     ;
     
 stmt
