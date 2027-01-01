@@ -135,12 +135,57 @@ stmt_list
     ;
     
 stmt
-    : lvalue ASSIGN expr ';'
+    : lvalue ASSIGN assignment_possibilities ';'
+    | select_query ';'
     | ID '(' arg_list ')' ';'
     | T_RETURN ';'
     | T_RETURN expr ';'
     | T_PRINT '(' expr ')' ';'
     | T_SHOW '(' ID ')' ';'
+    | if_stmt 
+    | T_FOREACH ID T_IN ID '{' stmt_list '}'
+    | T_INSERT ID ':' expr ';'
+    | T_DELETE ID where_clause ';'
+    | T_DELETE ID ':' INT_VAL ';'
+    | T_UPDATE ID ':' update_assignments where_clause ';'
+    ;
+
+assignment_possibilities 
+    : expr
+    | select_query ';'
+    ;
+
+if_stmt
+    : T_IF '(' expr ')' '{' stmt_list '}' else_option
+    ;
+
+else_option
+    :
+    | T_ELSE '{' stmt_list '}'
+    | T_ELSE if_stmt
+    ;
+
+where_clause
+    :
+    | T_WHERE expr
+    ;
+
+select_query
+    : T_SELECT ID ':' select_fields where_clause
+    ;
+
+select_fields 
+    : ID
+    | select_fields ',' ID
+    ;
+
+update_assignments
+    : update_pair
+    | update_assignments ',' update_pair
+    ;
+
+update_pair 
+    : ID ',' expr
     ;
 
 arg_list
