@@ -1,0 +1,15 @@
+run {
+  int : x;
+  x := 20;
+  if (x < 18) {
+    print(x);
+  } else if (x == 18) {
+    x := 19;
+  } else if (x < 27) {
+    print(x); 
+    x := x + 1;
+  } else {
+    x := x - 2;
+    print(x); 
+  }
+}
