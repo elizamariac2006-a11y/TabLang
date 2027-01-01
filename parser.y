@@ -35,19 +35,19 @@ program
 
 record_list
     : 
-    | record_list record_def
+    | record_list definire_record
     ;
 
-record_def
-    : T_RECORD ':' '{' field_decl_list '}' ID ';'
+definire_record
+    : T_RECORD ':' '{' camp_record_list '}' ID ';'
     ;
 
-field_decl_list
-    : field_decl
-    | field_decl_list field_decl
+camp_record_list
+    : camp_record
+    | camp_record_list camp_record
     ;
 
-field_decl 
+camp_record
     : base_type ':' id_list ';'
     ;
 
@@ -95,7 +95,7 @@ opt_return_type
     :
     | ':' return_type
     ;
-
+    
 opt_param_list
     :
     | param_list
@@ -159,15 +159,15 @@ lvalue
     ;
 
 record_literal
-    : ID '{' field_init_list '}'
+    : ID '{' camp_init_list '}'
     ;
 
-field_init_list
-    : field_init
-    | field_init_list ',' field_init
+camp_init_list
+    : camp_init
+    | camp_init_list ',' camp_init
     ;
 
-field_init
+camp_init
     : ID ':' expr
     ;
 
